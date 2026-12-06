@@ -18,13 +18,13 @@
 }:
 stdenv.mkDerivation {
   pname = "barney";
-  version = "0-unstable-2026-11-22";
+  version = "0-unstable-2026-11-30";
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "barney";
-    rev = "47fb3052671701f399160da9f9cb84eb8e1f1359";
-    hash = "sha256-ypF1csdOFvoxGyu7IO0o/dq1ek3s0gb5hGQ+OAlQGZY=";
+    rev = "67f71c5aca59d449c9bd2d345a021869a3e697b5";
+    hash = "sha256-e7e5kzZaySsNhjswbd7Hul3qkzHZbdP4wsczEEVB3Gs=";
     fetchSubmodules = true;
   };
 

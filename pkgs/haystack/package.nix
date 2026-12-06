@@ -16,14 +16,14 @@
 }:
 stdenv.mkDerivation {
   pname = "haystack";
-  version = "0.9.0-unstable-2026-10-30";
+  version = "0.9.0-unstable-2026-12-05";
 
   src = fetchFromGitHub {
     owner = "ingowald";
     repo = "HayStack";
-    rev = "26c3d9a067e0db4b4815de62ea1171d329bc3419";
+    rev = "2e981a93bdce31dfd907967fd8563c3f570e2458";
     fetchSubmodules = true;
-    hash = "sha256-Pm/cxRorTPdkoBpKUXROPtIs3pKpo/fvz7BwYlfbB64=";
+    hash = "sha256-AleR8g4MMdS9/zeW9GUNvRdY5b//aGkcIGk3XfcfsMM=";
   };
 
   cmakeFlags = [
