@@ -39,13 +39,13 @@ let
 in
 stdenv.mkDerivation {
   pname = "anari-halcyon";
-  version = "0.17.0-1-unstable-2026-11-25";
+  version = "0.17.1-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "ANARI-SDK";
-    rev = "bbd28df094a209a7765d476c19a7d2dfabc95209";
-    hash = "sha256-T5XQu+cUDBkNEATdqdd+5/hB3pYIOukrkASLKuJCF7I=";
+    rev = "e0e371d1198dc5e00b704a6556cf9ade34c72bf6";
+    hash = "sha256-beMgs40jtdvcOAlUxbGPCrG0s/bWz84uBwmTnv+SifQ=";
   };
   sourceRoot = "source/src/devices/halcyon";
 
