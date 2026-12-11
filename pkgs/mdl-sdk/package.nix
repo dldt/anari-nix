@@ -46,7 +46,7 @@ let
   llvmPackages_12 = llvmPackagesSet."12";
 in
 stdenv.mkDerivation rec {
-  version = "2026.0.2";
+  version = "2026.1.0";
   pname = "mdl-sdk";
 
   outputs = [ "out" ] ++ lib.optionals enablePythonBindings [ "python" ];
@@ -55,14 +55,14 @@ stdenv.mkDerivation rec {
     owner = "NVIDIA";
     repo = "MDL-SDK";
     rev = version;
-    hash = "sha256-HuYV9orzcxA3kpF9XvyNP/8h+ljNGKnarTcTiGJvSsE=";
+    hash = "sha256-+QCFKP5zeNy7omHJm7VKBpuDdgozqbRnM+FbJLhQ/PM=";
   };
 
   patches = [
     ./skip-xlib-workaround-test.patch
+    ./cmake-source-group.patch
     ./openimageio-dynamic-gcc-runtime.patch
     ./cuda-toolkit-discovery.patch
-    ./cuda-13-context-create.patch
   ];
 
   hardeningDisable = [ "zerocallusedregs" ];
@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
   ]
   ++ lib.optionals cudaSupport [
     cudaPackages.cuda_cudart
-    cudaPackages.cuda_cccl
+    cudaPackages.cccl
   ]
   ++ lib.optionals enablePythonBindings [
     python3.pkgs.numpy

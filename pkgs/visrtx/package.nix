@@ -14,14 +14,14 @@
 }:
 stdenv.mkDerivation {
   pname = "visrtx";
-  version = "26.09-unstable-2026-11-25";
+  version = "26.09-unstable-2026-12-16";
 
   # Main source.
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "VisRTX";
-    rev = "bb2b92560b6006a78555e100f2849ccc101d563d";
-    hash = "sha256-0aE8pEf2E2R355D2dUtjsLlVz3UdfZ05P1KtN9HGcEU=";
+    rev = "73c9852538b3f05544479f47e97998fb2f1b669f";
+    hash = "sha256-BqusfBRci3K0Z97fxozXyg/EjHJVRXLBh+uvO1iVJ34=";
   };
 
   cmakeFlags = with lib; [
@@ -57,7 +57,7 @@ stdenv.mkDerivation {
 
     # CUDA and OptiX
     cudaPackages.cuda_cudart
-    cudaPackages.cuda_cccl
+    cudaPackages.cccl
     (lib.getDev cudaPackages.cuda_nvml_dev)
 
     cudaPackages.libcurand

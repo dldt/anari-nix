@@ -82,7 +82,7 @@ stdenv.mkDerivation {
   ++ lib.optionals cudaSupport [
     # CUDA and OptiX
     cudaPackages.cuda_cudart
-    cudaPackages.cuda_cccl
+    cudaPackages.cccl
     libGL
   ]
   ++ lib.optionals optixSupport [

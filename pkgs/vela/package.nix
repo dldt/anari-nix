@@ -199,7 +199,7 @@ stdenv.mkDerivation {
   ++ lib.optionals mpiSupport [ mpi ]
   ++ lib.optionals cudaSupport [
     cudaPackages.cuda_cudart
-    cudaPackages.cuda_cccl
+    cudaPackages.cccl
   ];
 
   passthru.updateScript = nix-update-script {
