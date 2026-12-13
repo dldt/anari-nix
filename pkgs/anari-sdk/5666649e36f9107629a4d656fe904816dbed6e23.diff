@@ -1,0 +1,138 @@
+diff --git a/src/devices/halcyon/material/Material.h b/src/devices/halcyon/material/Material.h
+index 02073ec4c3..42e2fd9162 100644
+--- a/src/devices/halcyon/material/Material.h
++++ b/src/devices/halcyon/material/Material.h
+@@ -122,10 +122,7 @@ struct Material : public Object
+   bool m_colorAlphaIsOpacity{true};
+ 
+  private:
+-  // The samplers readGraphParameter() returned, observed. Only ever cleared
+-  // as a whole: helium's removeChangeObserver() drops every registration of
+-  // this material on a sampler, so removing one of two entries for the same
+-  // sampler would stop the other's notifications.
++  // Observe the samplers returned by readGraphParameter().
+   std::vector<helium::ChangeObserverPtr<Sampler>> m_graphSamplers;
+   // What the pathtracer shades (ISPC Material::cppMaterial), replaced only
+   // in finalize()
+diff --git a/src/helium/BaseObject.cpp b/src/helium/BaseObject.cpp
+index 6f4c46e2b5..514e845198 100644
+--- a/src/helium/BaseObject.cpp
++++ b/src/helium/BaseObject.cpp
+@@ -153,10 +153,10 @@ void BaseObject::addChangeObserver(BaseObject *obj)
+ 
+ void BaseObject::removeChangeObserver(BaseObject *obj)
+ {
+-  m_changeObservers.erase(std::remove_if(m_changeObservers.begin(),
+-                              m_changeObservers.end(),
+-                              [&](BaseObject *o) -> bool { return o == obj; }),
+-      m_changeObservers.end());
++  const auto it =
++      std::find(m_changeObservers.begin(), m_changeObservers.end(), obj);
++  if (it != m_changeObservers.end())
++    m_changeObservers.erase(it);
+ }
+ 
+ void BaseObject::notifyChangeObservers() const
+diff --git a/src/helium/utility/ChangeObserverPtr.h b/src/helium/utility/ChangeObserverPtr.h
+index 30e9b57789..dea6517175 100644
+--- a/src/helium/utility/ChangeObserverPtr.h
++++ b/src/helium/utility/ChangeObserverPtr.h
+@@ -78,6 +78,10 @@ template <typename T>
+ inline ChangeObserverPtr<T> &ChangeObserverPtr<T>::operator=(
+     ChangeObserverPtr &&input)
+ {
++  if (this == &input)
++    return *this;
++
++  removeObserver();
+   ptr = input.ptr;
+   observer = input.observer;
+ 
+diff --git a/tests/unit/CMakeLists.txt b/tests/unit/CMakeLists.txt
+index 21c8e1a088..5e07bfb0ed 100644
+--- a/tests/unit/CMakeLists.txt
++++ b/tests/unit/CMakeLists.txt
+@@ -73,6 +73,7 @@ add_test(NAME unit_test::helium::SRGB                COMMAND ${PROJECT_NAME} "[h
+ add_test(NAME unit_test::helium::TaskQueue           COMMAND ${PROJECT_NAME} "[helium_TaskQueue]"          )
+ add_test(NAME unit_test::helium::WrapIndex           COMMAND ${PROJECT_NAME} "[helium_wrap_index]"         )
+ add_test(NAME unit_test::helium::CommitSnapshot      COMMAND ${PROJECT_NAME} "[helium_commit_snapshot]"    )
++add_test(NAME unit_test::helium::ChangeObserver      COMMAND ${PROJECT_NAME} "[helium_change_observer]"    )
+ add_test(NAME unit_test::helium::ConcurrentUpdates   COMMAND ${PROJECT_NAME} "[helium_concurrent_updates]" )
+ add_test(NAME unit_test::helium::FrameCallback       COMMAND ${PROJECT_NAME} "[helium_frame_callback]"     )
+ add_test(NAME unit_test::helium::ObjectArray         COMMAND ${PROJECT_NAME} "[helium_object_array]"       )
+diff --git a/tests/unit/test_helium_commit_buffer_observers.cpp b/tests/unit/test_helium_commit_buffer_observers.cpp
+index 2a9977c0d4..98909ed191 100644
+--- a/tests/unit/test_helium_commit_buffer_observers.cpp
++++ b/tests/unit/test_helium_commit_buffer_observers.cpp
+@@ -12,6 +12,7 @@
+ #include "helium/utility/ChangeObserverPtr.h"
+ 
+ #include <string>
++#include <utility>
+ #include <vector>
+ 
+ namespace {
+@@ -62,8 +63,63 @@ struct Observer : Traced
+   ChangeObserverPtr<BaseObject> m_observed;
+ };
+ 
++// Record each delivery before the commit buffer can coalesce finalizations.
++struct CallbackSource : Traced
++{
++  using Traced::Traced;
++  void notifyChangeObserver(BaseObject *observer) const override
++  {
++    m_trace.push_back(static_cast<Traced *>(observer)->m_name);
++  }
++};
++
+ } // namespace
+ 
++TEST_CASE("observer handles own independent registrations",
++    "[helium_change_observer]")
++{
++  BaseGlobalDeviceState state{nullptr};
++  Trace trace;
++  CallbackSource a(ANARI_OBJECT, &state, trace, "a");
++  CallbackSource b(ANARI_OBJECT, &state, trace, "b");
++  Traced observer(ANARI_OBJECT, &state, trace, "observer");
++  Traced other(ANARI_OBJECT, &state, trace, "other");
++
++  auto deliveries = [&](CallbackSource &source) {
++    trace.clear();
++    source.notifyChangeObservers();
++    return trace;
++  };
++
++  SECTION("rebinding one alias leaves the other subscribed")
++  {
++    ChangeObserverPtr<> control(&other, &a);
++    {
++      ChangeObserverPtr<> first(&observer, &a), second(&observer, &a);
++      CHECK(deliveries(a) == Trace{"other", "observer", "observer"});
++      first = &b;
++      CHECK(deliveries(a) == Trace{"other", "observer"});
++      CHECK(deliveries(b) == Trace{"observer"});
++    }
++    CHECK(deliveries(a) == Trace{"other"});
++    CHECK(deliveries(b).empty());
++  }
++
++  SECTION("move assignment replaces the destination registration")
++  {
++    {
++      ChangeObserverPtr<> dst(&other, &a), src(&observer, &b);
++      dst = std::move(src);
++      CHECK(deliveries(a).empty());
++      CHECK(deliveries(b) == Trace{"observer"});
++      auto &alias = dst;
++      dst = std::move(alias);
++      CHECK(dst.get() == &b);
++    }
++    CHECK(deliveries(b).empty());
++  }
++}
++
+ SCENARIO("a flush finalizes an observer chain of the object it finalized",
+     "[helium_commit_buffer]")
+ {
