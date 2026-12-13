@@ -14,14 +14,14 @@
 }:
 stdenv.mkDerivation {
   pname = "visrtx";
-  version = "26.09-unstable-2026-11-25";
+  version = "26.09-unstable-2026-12-11";
 
   # Main source.
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "VisRTX";
-    rev = "bb2b92560b6006a78555e100f2849ccc101d563d";
-    hash = "sha256-0aE8pEf2E2R355D2dUtjsLlVz3UdfZ05P1KtN9HGcEU=";
+    rev = "df4b087912acc8931adf8b478cca785b09b01028";
+    hash = "sha256-hiV/xLYwDKrfKvi4BjmjcUo4OXhBDNbigAqKJItjLWg=";
   };
 
   cmakeFlags = with lib; [
