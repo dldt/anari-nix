@@ -16,14 +16,14 @@
 }:
 stdenv.mkDerivation {
   pname = "haystack";
-  version = "0.9.0-unstable-2026-12-05";
+  version = "0.9.0-unstable-2026-12-14";
 
   src = fetchFromGitHub {
     owner = "ingowald";
     repo = "HayStack";
-    rev = "2e981a93bdce31dfd907967fd8563c3f570e2458";
+    rev = "c8abbb783f0560eeb0212bee0b0f9758af049d83";
     fetchSubmodules = true;
-    hash = "sha256-AleR8g4MMdS9/zeW9GUNvRdY5b//aGkcIGk3XfcfsMM=";
+    hash = "sha256-yZjgqcOFix3EVJsPq8Wcx2r3LkqlfarGbd4sZzmp7Go=";
   };
 
   cmakeFlags = [
@@ -52,7 +52,7 @@ stdenv.mkDerivation {
   buildInputs = [
     anari-sdk
     cudaPackages.cuda_cudart
-    cudaPackages.cuda_cccl
+    cudaPackages.cccl
     glfw
     libGL
     libx11

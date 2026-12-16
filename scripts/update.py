@@ -14,7 +14,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 UPDATE_TIMEOUT_SECONDS = 15 * 60
 PROCESS_TERMINATION_GRACE_SECONDS = 5
 MAX_FAILURE_OUTPUT_CHARS = 4000

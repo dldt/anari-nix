@@ -18,13 +18,13 @@
 }:
 stdenv.mkDerivation {
   pname = "barney";
-  version = "0-unstable-2026-11-30";
+  version = "0-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "barney";
-    rev = "67f71c5aca59d449c9bd2d345a021869a3e697b5";
-    hash = "sha256-e7e5kzZaySsNhjswbd7Hul3qkzHZbdP4wsczEEVB3Gs=";
+    rev = "748d8aa122ebba9718f5a508517a9ade65d03712";
+    hash = "sha256-JFvAgFaTgmZDknKOcN/0FnJJuVdOwASVEq/85WVOfiw=";
     fetchSubmodules = true;
   };
 
@@ -55,7 +55,7 @@ stdenv.mkDerivation {
   ]
   ++ lib.optionals cudaSupport [
     cudaPackages.cuda_cudart
-    cudaPackages.cuda_cccl
+    cudaPackages.cccl
     cudaPackages.libcurand
   ]
   ++ lib.optionals optixSupport [

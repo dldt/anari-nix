@@ -18,14 +18,14 @@
 }:
 stdenv.mkDerivation {
   pname = "visionaray";
-  version = "0.7.0-unstable-2026-12-02";
+  version = "0.7.0-unstable-2026-12-14";
 
   # Main source.
   src = fetchFromGitHub {
     owner = "szellmann";
     repo = "visionaray";
-    rev = "f35fffbb9099ea5c22d7ba4c1a12192f72150e48";
-    hash = "sha256-gsIfZYPa2OTrLwL+zk+nXCV/1mPFFxbwbjibYSkaTyY=";
+    rev = "21cf3777a8098e3a79390fc5913be8222096fdce";
+    hash = "sha256-FhJ76yAQy1GA/S2M5MavrAXrXQqx8+/HZygr1SP/kU0=";
     fetchSubmodules = true;
   };
 
@@ -47,7 +47,7 @@ stdenv.mkDerivation {
     ptex
   ]
   ++ lib.optionals cudaSupport [
-    cudaPackages.cuda_cccl
+    cudaPackages.cccl
     cudaPackages.cuda_cudart
   ];
 

@@ -141,7 +141,7 @@ stdenv.mkDerivation (_finalAttrs: {
   ]
   ++ lib.optionals cudaSupport [
     cudaPackages.cuda_cudart
-    cudaPackages.cuda_cccl
+    cudaPackages.cccl
   ]
   ++ lib.optionals optixSupport [
     nvidia-optix

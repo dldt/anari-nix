@@ -1,6 +1,6 @@
 --- a/cmake/find/find_cuda_ext.cmake
 +++ b/cmake/find/find_cuda_ext.cmake
-@@ -60,88 +60,10 @@
+@@ -36,87 +36,11 @@
          return()
      endif()
  
@@ -46,8 +46,8 @@
 -            cuda_message("The dependency 'CUDA' could not be resolved (libraries).")
 -        endif()
 -
--        list(APPEND _CUDA_LIBS ${_CUDA_LIB})
--        list(APPEND _CUDA_LIBS ${_CUDART_LIB})
+-        set(_CUDA_DRIVER_LIBS ${_CUDA_LIB})
+-        set(_CUDART_STATIC_LIBS ${_CUDART_LIB})
 -
 -    else()
 -
@@ -77,19 +77,19 @@
 -            cuda_message("The dependency 'CUDA' could not be resolved (libraries).")
 -        endif()
 -
--        list(APPEND _CUDA_LIBS ${_CUDA_SO})
--        list(APPEND _CUDA_LIBS ${_CUDART_A})
--        list(APPEND _CUDA_LIBS -lrt)
+-        set(_CUDA_DRIVER_LIBS ${_CUDA_SO})
+-        set(_CUDART_STATIC_LIBS ${_CUDART_A} -lrt)
 -
 -        if(MACOSX)
--            list(APPEND _CUDA_LIBS "-F${_CUDA_SDK_DIR}/lib/stubs -Xlinker -framework -Xlinker CUDA")
+-            list(APPEND _CUDA_DRIVER_LIBS "-F${_CUDA_SDK_DIR}/lib/stubs -Xlinker -framework -Xlinker CUDA")
 -        endif()
 -
 -    endif()
 +    # CUDAToolkit supports split toolkit installations, including Nix packages.
 +    find_package(CUDAToolkit REQUIRED)
 +    set(_CUDA_INCLUDE ${CUDAToolkit_INCLUDE_DIRS})
-+    set(_CUDA_LIBS CUDA::cuda_driver CUDA::cudart_static)
++    set(_CUDA_DRIVER_LIBS CUDA::cuda_driver)
++    set(_CUDART_STATIC_LIBS CUDA::cudart_static)
  
      # store paths that are later used in add_cuda.cmake
      set(MDL_DEPENDENCY_CUDA_INCLUDE ${_CUDA_INCLUDE} CACHE INTERNAL "cuda headers")
