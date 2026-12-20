@@ -18,14 +18,14 @@
 }:
 stdenv.mkDerivation {
   pname = "visionaray";
-  version = "0.7.0-unstable-2026-12-14";
+  version = "0.7.0-unstable-2026-12-17";
 
   # Main source.
   src = fetchFromGitHub {
     owner = "szellmann";
     repo = "visionaray";
-    rev = "21cf3777a8098e3a79390fc5913be8222096fdce";
-    hash = "sha256-FhJ76yAQy1GA/S2M5MavrAXrXQqx8+/HZygr1SP/kU0=";
+    rev = "08acaf8acc05a94bb00fc15fe55fe40b7b908281";
+    hash = "sha256-A9GNAwiWFF9QCPjf5ONRHyEAEiSqu+P+CwCMAWPoH0g=";
     fetchSubmodules = true;
   };
 
