@@ -24,13 +24,13 @@ let
 in
 stdenv.mkDerivation (_finalAttrs: {
   pname = "pbrt-v4";
-  version = "0-unstable-2026-11-15";
+  version = "0-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "mmp";
     repo = "pbrt-v4";
-    rev = "20e41fd83789f12550e2c31b2047898c9e20e46c";
-    hash = "sha256-kel0NvRQbuWGYIzhx+KBMIyC44r4pDEpLnN3LOGUhzs=";
+    rev = "b606ad9939ba076952c99e3a1a3e0a5d10f37fd9";
+    hash = "sha256-8OKfTFoaq8/neBJlaWBlGrG8ZYe5OHC/uhlKhS83ePk=";
     fetchSubmodules = true;
   };
 
