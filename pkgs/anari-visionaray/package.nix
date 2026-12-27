@@ -14,14 +14,14 @@
 }:
 stdenv.mkDerivation {
   pname = "anari-visionaray";
-  version = "0-unstable-2026-12-17";
+  version = "0-unstable-2026-12-27";
 
   # Main source.
   src = fetchFromGitHub {
     owner = "szellmann";
     repo = "anari-visionaray";
-    rev = "4a067ef440e31906148afdd4c295b04a1ae0f3f1";
-    hash = "sha256-xT3eTiIRBpOgfh50rOPRb9XhsH+L3xOVunsAHYoDZOs=";
+    rev = "93c22bc83564fa88aab94389a91824d55ca7cfdf";
+    hash = "sha256-EJMxKp2YxUp7whoDpvfCmQrl5xcAbMikksXJE7kMY/E=";
     fetchSubmodules = true;
   };
 

@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation {
   pname = "anari-ospray";
-  version = "0-unstable-2026-09-22";
+  version = "0-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "ospray";
     repo = "anari-ospray";
-    rev = "549dfd9422d468b2768da08cb9abad4d433eb4c0";
-    hash = "sha256-GjFBgRAv90bNhZsXYyVjhIAAWW+W3uZ+qW8Be2lLPgQ=";
+    rev = "a4ba846fefe50717ca9d55d29b605a1c597a8fdf";
+    hash = "sha256-eZcqKsK4iyUlTQCRyhJv5oPLVEEYtgj/EZG626DEO6c=";
   };
 
   nativeBuildInputs = [
