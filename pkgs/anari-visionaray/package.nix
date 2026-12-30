@@ -20,8 +20,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "szellmann";
     repo = "anari-visionaray";
-    rev = "93c22bc83564fa88aab94389a91824d55ca7cfdf";
-    hash = "sha256-EJMxKp2YxUp7whoDpvfCmQrl5xcAbMikksXJE7kMY/E=";
+    rev = "ba02cb84514faafef0edbb0671b49d0c2d8bde7f";
+    hash = "sha256-reao0qg8USUVGp0xBEfQ63Bg7CmGnzxFVrmHHH2LROM=";
     fetchSubmodules = true;
   };
 
