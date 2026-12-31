@@ -78,6 +78,7 @@ stdenv.mkDerivation {
 
   patches = [
     ./0001-anari_viewer-expose-pixel-density-and-set-ImGui-Disp.patch
+    ./5666649e36f9107629a4d656fe904816dbed6e23.diff
   ];
 
   patchFlags = [ "-p1" ];
